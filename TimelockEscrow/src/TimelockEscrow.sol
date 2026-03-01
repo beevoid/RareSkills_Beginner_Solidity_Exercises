@@ -13,8 +13,11 @@ contract TimelockEscrow {
     constructor() {
         seller = msg.sender;
     }
+    mapping(address => uint256) public deposited;
 
-    
+    uint256 locked;
+    bool isActive;
+
     /**
      * creates a buy order between msg.sender and seller
      * escrows msg.value for 3 days which buyer can withdraw at anytime before 3 days but afterwhich only seller can withdraw
@@ -22,6 +25,10 @@ contract TimelockEscrow {
      */
     function createBuyOrder() external payable {
         // your code here
+        require(!isActive, "Escrow Active!");
+        locked = block.timestamp + 3 days;
+        deposited[msg.sender] = msg.value;
+        isActive = true;
     }
 
     /**
@@ -29,6 +36,12 @@ contract TimelockEscrow {
      */
     function sellerWithdraw(address buyer) external {
         // your code here
+        require(block.timestamp > locked, "Time Not Over!");
+        isActive = false;
+        uint256 amt = deposited[buyer];
+        deposited[buyer] = 0;
+        (bool success, ) = payable(seller).call{value: amt}("");
+        require(success);
     }
 
     /**
@@ -36,10 +49,17 @@ contract TimelockEscrow {
      */
     function buyerWithdraw() external {
         // your code here
+        require(block.timestamp < locked, "Escrow Not Active!");
+        isActive = false;
+        uint256 amt = deposited[msg.sender];
+        deposited[msg.sender] = 0;
+        (bool success, ) = payable(msg.sender).call{value: amt}("");
+        require(success);
     }
 
     // returns the escrowed amount of @param buyer
     function buyerDeposit(address buyer) external view returns (uint256) {
         // your code here
+        return deposited[buyer];
     }
 }

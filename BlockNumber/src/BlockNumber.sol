@@ -10,8 +10,11 @@ contract BlockNumber {
      */
 
     address public lastCaller;
+    uint256 public lastBlock;
 
     function callMe() external {
-        /// your code here
+        require(block.number != lastBlock, "Already Called The Block!");
+        lastCaller = msg.sender;
+        lastBlock = block.number;
     }
 }

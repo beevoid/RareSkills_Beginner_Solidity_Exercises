@@ -16,7 +16,12 @@ contract OnlyOwner {
         magicNumber = _magicNumber;
     }
 
-    function updateMagicNumber(uint256 _number) public {
+    modifier OnlyOwner() {
+        require(msg.sender == owner, "Not Authorised!");
+        _;
+    }
+
+    function updateMagicNumber(uint256 _number) public OnlyOwner {
         magicNumber = _number;
     }
 }

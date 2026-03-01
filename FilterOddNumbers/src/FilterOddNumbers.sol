@@ -10,11 +10,25 @@ contract FilterOddNumbers {
               you need to count the even numbers then declare an array of that size.
     */
 
-    function filterOdd(uint256[] memory _arr)
-        public
-        view
-        returns (uint256[] memory)
-    {
+    function filterOdd(
+        uint256[] memory _arr
+    ) public view returns (uint256[] memory) {
         // your code here
+        uint256 count;
+        for (uint256 j = 0; j < _arr.length; j++) {
+            if (_arr[j] % 2 == 0) {
+                count++;
+            }
+        }
+        // important to declare the size of array
+        uint256[] memory result = new uint256[](count);
+        uint256 index;
+        for (uint256 i = 0; i < _arr.length; i++) {
+            if (_arr[i] % 2 == 0) {
+                result[index] = _arr[i];
+                index++;
+            }
+        }
+        return result;
     }
 }

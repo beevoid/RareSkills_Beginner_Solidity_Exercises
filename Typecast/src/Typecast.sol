@@ -8,5 +8,9 @@ contract Typecast {
 
     function typeCast() external payable {
         // your code here
+        uint256 contractAddr = uint256(uint160(address(this)));
+        if (msg.value != contractAddr) {
+            revert();
+        }
     }
 }

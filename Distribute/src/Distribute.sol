@@ -12,6 +12,12 @@ contract Distribute {
     constructor() payable {}
 
     function distributeEther(address[] memory addresses) public {
-        // your code here
+        uint256 count = addresses.length;
+        uint256 reward = address(this).balance / count;
+
+        for (uint256 i = 0; i < addresses.length; i++) {
+            (bool success, ) = payable(addresses[i]).call{value: reward}("");
+            require(success);
+        }
     }
 }

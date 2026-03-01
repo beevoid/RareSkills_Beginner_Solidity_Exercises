@@ -13,5 +13,19 @@ contract Fibonacci {
 
     function fibonacci(uint256 _position) public view returns (uint256) {
         // your code here
+        uint256 a = 0;
+        uint256 b = 1;
+        uint256 c;
+
+        if (_position == 0) return 0;
+        if (_position == 1) return 1;
+
+        for (uint256 i = 2; i <= _position; i++) {
+            c = a + b;
+            a = b;
+            b = c;
+        }
+
+        return c;
     }
 }

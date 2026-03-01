@@ -12,8 +12,17 @@ contract DistributeV2 {
     */
 
     constructor() payable {}
+    event TransferFailed(address, uint256);
 
     function distributeEther(address[] memory addresses) public {
         // your code here
+        uint256 count = addresses.length;
+        uint256 reward = address(this).balance / count;
+        for (uint256 i; i < count; i++) {
+            (bool success, ) = payable(addresses[i]).call{value: reward}("");
+            if (!success) {
+                emit TransferFailed(addresses[i], reward);
+            }
+        }
     }
 }

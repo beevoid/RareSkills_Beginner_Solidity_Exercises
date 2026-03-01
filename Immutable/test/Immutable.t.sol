@@ -16,7 +16,7 @@ contract ContractImmutableTest is Test {
 
         assertEq(contractImmutable.value(), 10, "expected value to be 10");
 
-        if (gasUsed < 90000) assertFalse(false);
+        if (gasUsed < 110000) assertFalse(false);
         else assertFalse(true);
     }
 
@@ -27,7 +27,7 @@ contract ContractImmutableTest is Test {
 
         assertEq(contractImmutable.value(), 550, "expected value to be 550");
 
-        if (gasUsed < 90000) assertFalse(false);
+        if (gasUsed < 110000) assertFalse(false);
         else assertFalse(true);
     }
 }

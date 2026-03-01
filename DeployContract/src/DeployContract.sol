@@ -9,9 +9,9 @@ contract Deployer {
     */
 
     function deployContract() public returns (address) {
-        // your code here
+        DeployMe dm = new DeployMe();
+        return address(dm);
     }
 }
 
 contract DeployMe {}
-

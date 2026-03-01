@@ -19,5 +19,18 @@ contract ReducingPayout {
 
     function withdraw() public {
         // your code here
+        uint256 balance;
+
+        uint256 timePassed = block.timestamp - depositedTime;
+
+        if (timePassed == 24 hours) {
+            balance = 0 ether;
+            (bool success, ) = payable(msg.sender).call{value: balance}("");
+            require(success);
+        } else {
+            balance = 1 ether - (timePassed * 0.0011574 ether) / 100;
+            (bool success, ) = payable(msg.sender).call{value: balance}("");
+            require(success);
+        }
     }
 }

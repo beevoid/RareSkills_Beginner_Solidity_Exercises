@@ -12,16 +12,28 @@ contract OneWeekLockup {
      * - withdrawEther(uint256 )
      * - balanceOf(address )
      */
+    mapping(address => uint256) public deposit;
+    mapping(address => uint256) public lockPeriod;
 
     function balanceOf(address user) public view returns (uint256) {
         // return the user's balance in the contract
+        return deposit[user];
     }
 
     function depositEther() external payable {
         /// add code here
+        deposit[msg.sender] += msg.value;
+        lockPeriod[msg.sender] = block.timestamp + 7 days;
     }
 
     function withdrawEther(uint256 amount) external {
         /// add code here
+        require(block.timestamp > lockPeriod[msg.sender]);
+        require(amount <= deposit[msg.sender]);
+        //check whether user has balance for withdraw
+        uint256 withdrawAmt = deposit[msg.sender];
+        deposit[msg.sender] = 0;
+        (bool success, ) = payable(msg.sender).call{value: withdrawAmt}("");
+        require(success);
     }
 }

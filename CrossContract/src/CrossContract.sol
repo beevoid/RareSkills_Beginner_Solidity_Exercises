@@ -11,6 +11,10 @@ contract CrossContract {
         address _priceOracle2
     ) external view returns (uint256) {
         // your code here
+        uint256 p1 = IPriceOracle1(_priceOracle1).price();
+        uint256 p2 = IPriceOracle2(_priceOracle2).price();
+
+        return p1 < p2 ? p1 : p2;
     }
 }
 
@@ -36,4 +40,11 @@ contract PriceOracle2 {
     function price() external view returns (uint256) {
         return _price;
     }
+}
+
+interface IPriceOracle1 {
+    function price() external view returns (uint256);
+}
+interface IPriceOracle2 {
+    function price() external view returns (uint256);
 }

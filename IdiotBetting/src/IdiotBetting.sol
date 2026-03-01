@@ -12,12 +12,32 @@ contract IdiotBettingGame {
         2. `claimPrize` function can only be called by the winner after the betting 
            period has ended. It transfers the entire balance of the contract to the winner.
     */
+    uint256 depositedAt = block.timestamp;
+    uint256 highestDeposit;
+    address highestDepositer;
 
     function bet() public payable {
         // your code here
+
+        require(block.timestamp <= depositedAt, "Time Over!");
+        if (msg.value > highestDeposit) {
+            highestDepositer = msg.sender;
+            highestDeposit = msg.value;
+            depositedAt = block.timestamp + 1 hours;
+        }
     }
 
     function claimPrize() public {
         // your code here
+        require(block.timestamp > depositedAt, "Time Not Over!");
+        require(msg.sender == highestDepositer, "Not Authorised!");
+
+        address winner = highestDepositer;
+        highestDepositer = address(0);
+        highestDeposit = 0;
+        (bool success, ) = payable(winner).call{value: address(this).balance}(
+            ""
+        );
+        require(success, "Failed!");
     }
 }
